@@ -12,6 +12,10 @@ import AuthLayout from "./layouts/AuthLayout";
 import LoginPage from "./pages/LoginPage";
 import SignupPage from "./pages/SignupPage";
 import DashboardPage from "./pages/DashboardPage";
+import ReadingsPage from "./pages/ReadingsPage";
+import ReportsPage from "./pages/ReportsPage";
+import DashboardLayout from "./components/layout/DashboardLayout";
+
 
 function App() {
   return (
@@ -29,10 +33,22 @@ function App() {
       </Route>
 
       <Route element={<ProtectedRoute />}>
-        <Route
-          path="/dashboard"
-          element={<DashboardPage />}
-        />
+        <Route element={<DashboardLayout />}>
+          <Route
+            path="/dashboard"
+            element={<DashboardPage />}
+          />
+
+          <Route
+            path="/readings"
+            element={<ReadingsPage />}
+          />
+
+          <Route
+            path="/reports"
+            element={<ReportsPage />}
+          />
+        </Route>
       </Route>
 
       <Route
