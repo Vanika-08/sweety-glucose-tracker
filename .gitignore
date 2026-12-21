@@ -18,3 +18,4 @@ coverage/
 
 # macOS
 .DS_Store
+!.env.test.example
