@@ -1,3 +1,7 @@
+import { useState } from "react";
+import type { Pagination as PaginationData } from "../../types/api.types";
+import Pagination from "../ui/Pagination";
+
 import type {
   ReportReading,
 } from "../../types/report.types";
@@ -14,6 +18,27 @@ interface ReportReadingsTableProps {
 export default function ReportReadingsTable({
   readings,
 }: ReportReadingsTableProps) {
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(10);
+
+  const total = readings.length;
+  const totalPages = Math.ceil(total / limit);
+  const currentPage = Math.min(page, Math.max(totalPages, 1));
+
+  const paginatedReadings = readings.slice(
+    (currentPage - 1) * limit,
+    currentPage * limit
+  );
+
+  const pagination: PaginationData = {
+    page: currentPage,
+    limit,
+    total,
+    totalPages,
+    hasNextPage: currentPage < totalPages,
+    hasPreviousPage: currentPage > 1,
+  };
+
   return (
     <section className="overflow-hidden rounded-xl
       border border-slate-200 bg-white shadow-sm">
@@ -77,7 +102,7 @@ export default function ReportReadingsTable({
 
             <tbody className="divide-y divide-slate-100">
 
-              {readings.map((reading) => (
+              {paginatedReadings.map((reading) => (
                 <tr
                   key={reading.id}
                   className="hover:bg-slate-50"
@@ -115,6 +140,17 @@ export default function ReportReadingsTable({
 
           </table>
         </div>
+      )}
+
+      {total > 4 && (
+        <Pagination
+          pagination={pagination}
+          onPageChange={setPage}
+          onLimitChange={(newLimit) => {
+            setLimit(newLimit);
+            setPage(1);
+          }}
+        />
       )}
     </section>
   );

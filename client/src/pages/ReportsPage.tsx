@@ -124,6 +124,7 @@ export default function ReportsPage() {
           )}
 
           <ReportReadingsTable
+            key={`${reportType}-${selectedDate}`}
             readings={report.readings}
           />
         </>
